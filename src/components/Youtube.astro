@@ -1,19 +1,109 @@
 ---
 import { YouTube } from 'astro-embed';
+import screen from './resources/video_screen.svg';
 
 const { id, title } = Astro.props;
 
 ---
 
-<div class="mx-1 p-2 bg-base-bd-background-color/50 ring-2 ring-base-bd-background-color/80 rounded-md shadow-lg">
-<YouTube
-  id={id}
-  title={title}
-  class="rounded-2xl"
-/>
-<div class="text-xs text-gray-500 mt-2">
+<div class="video-window max-w-[720px] mx-1 my-3 bg-base-background-color ring-4 ring-box-color-standard rounded-sm shadow-square shadow-box-color-standard/50">
+<div class="flex items-center justify-between bg-box-color-standard px-1 pb-1" aria-hidden="true">
+  <span class="bg-base-background-color text-base-text-color text-sm rounded-sm px-2">📺 YouTube</span>
+  <span>➖ ⏹️ ❌</span>
+</div>
+<!-- Without a local poster the thumbnail gets loaded from i.ytimg.com on page load -->
+<div class="@container">
+  <YouTube
+    id={id}
+    title={title}
+    poster={screen.src}
+  />
+</div>
+<div class="text-xs text-base-text-color/70 p-2">
     Clicking on this video will load and embed external content from Youtube.
     This includes potential tracking done by Youtube.
     Please refer to their <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> for more information.
 </div>
 </div>
+
+<script>
+  // On hover/focus lite-youtube connects to YouTube, Google and DoubleClick to speed up a later click.
+  // Pretending that this already happened keeps it from contacting anyone before the click.
+  customElements.whenDefined('lite-youtube').then((element) => {
+    Object.assign(element, { preconnected: true });
+  });
+</script>
+
+<style is:global>
+  .video-window lite-youtube {
+    max-width: none;
+    background-color: color-mix(in srgb, var(--box-color-standard) 35%, var(--base-background-color));
+    background-size: 28px;
+  }
+
+  /* Title */
+  .video-window lite-youtube::before {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 50%;
+    padding: 0 1.5rem clamp(0.5rem, 4cqi, 1.5rem);
+    background: none;
+    color: var(--base-text-color);
+    font-family: var(--font-headerf);
+    font-size: clamp(0.9rem, 4.5cqi, 1.75rem);
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: none;
+    white-space: normal;
+  }
+
+  /* Play button, the link itself covers the whole screen */
+  .video-window lite-youtube > .lyt-playbtn {
+    background: none;
+    filter: none;
+    outline: none;
+  }
+
+  .video-window .lyt-playbtn::before,
+  .video-window .lyt-playbtn::after {
+    content: "";
+    position: absolute;
+    top: 66%;
+    left: 50%;
+    translate: -50% -50%;
+    transition: translate 0.1s, box-shadow 0.1s;
+  }
+
+  .video-window .lyt-playbtn::before {
+    width: 84px;
+    height: 56px;
+    border-radius: 0.5rem;
+    background: var(--base-text-color);
+    box-shadow: 6px 6px var(--box-color-standard);
+  }
+
+  .video-window .lyt-playbtn::after {
+    width: 20px;
+    height: 24px;
+    background: var(--base-background-color);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .video-window lite-youtube:hover .lyt-playbtn::before,
+  .video-window .lyt-playbtn:focus-visible::before {
+    box-shadow: 2px 2px var(--box-color-standard);
+  }
+
+  .video-window lite-youtube:hover .lyt-playbtn::before,
+  .video-window lite-youtube:hover .lyt-playbtn::after,
+  .video-window .lyt-playbtn:focus-visible::before,
+  .video-window .lyt-playbtn:focus-visible::after {
+    translate: calc(-50% + 4px) calc(-50% + 4px);
+  }
+
+  .video-window .lyt-playbtn:focus-visible::before {
+    outline: 3px solid var(--base-text-color);
+    outline-offset: 4px;
+  }
+</style>
