@@ -9,8 +9,10 @@ tags: [
   ]
 hidden: false
 ---
+import Animation from '../../components/Animation.astro';
+import guyexplaining from './images/guyexplaining.avif';
 
-![GuyExplaining](https://media.tenor.com/6RvyvMjx3XMAAAAd/he-is-speaking-guy-explaining-with-a-whiteboard.gif "Guy Explaining Meme")
+<Animation src={guyexplaining} alt="GuyExplaining" title="Guy Explaining Meme" />
 
 Recently I had to solve a probably very niche problem. A team, of somewhat new developers and I had to develop a project for a very specific target processor using a very specific development tooling which naturally causes the tooling itself to be quite inflexible as the code basically goes into a small black box. This caused us many headaches when we wanted to include a definition-based flag together with symlink hotswaps of specific files. The tool we use does support makefiles, it however doesn’t appear to properly support target based options (At least we weren’t able to find any support for that).
 So, because I decided to not reinvent the wheel the only easy and fast way to solve this appeared to be a small little script that solves this issue manually by moving some files around and modifying the makefile.
