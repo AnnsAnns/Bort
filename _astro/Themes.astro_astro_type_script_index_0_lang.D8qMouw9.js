@@ -1,0 +1,1 @@
+import{i,n,r,t}from"./themes.Ctzkwxxl.js";function e(){let e=i();r();let a=document.querySelector(`.theme-name`);a&&(a.textContent=t[e]),document.getElementById(`themeSwitcherClick`)?.addEventListener(`click`,n)}document.addEventListener(`astro:after-swap`,e),e();
